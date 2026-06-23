@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Countdown</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 400px;
+        }
+        input[type="date"] {
+            padding: 12px;
+            width: 80%;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        button {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background-color: #ff6b81;
+        }
+        .result-box {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .time-unit {
+            flex: 1;
+        }
+        .time-unit span {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2f3542;
+            display: block;
+        }
+        .time-unit p {
+            font-size: 0.7rem;
+            color: #747d8c;
+            text-transform: uppercase;
+            margin: 5px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Birthday Countdown</h1>
+        <p>Enter your birth date:</p>
+        <input type="date" id="birthdayInput">
+        <button onclick="calculateCountdown()">Start Countdown</button>
+        
+        <div id="result" class="result-box">
+            <div class="time-unit">
+                <span id="days">00</span>
+                <p>Days</p>
+            </div>
+            <div class="time-unit">
+                <span id="hours">00</span>
+                <p>Hours</p>
+            </div>
+            <div class="time-unit">
+                <span id="minutes">00</span>
+                <p>Mins</p>
+            </div>
+            <div class="time-unit">
+                <span id="seconds">00</span>
+                <p>Secs</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let countdownInterval;
+
+        function calculateCountdown() {
+            const bdayValue = document.getElementById('birthdayInput').value;
+            
+            if (!bdayValue) {
+                alert("Please select a date first!");
+                return;
+            }
+
+            clearInterval(countdownInterval);
+
+            countdownInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const birthDate = new Date(bdayValue);
+                
+                
+                let nextBirthday = new Date(new Date().getFullYear(), birthDate.getMonth(), birthDate.getDate());
+
+               
+                if (now > nextBirthday.getTime()) {
+                    nextBirthday.setFullYear(new Date().getFullYear() + 1);
+                }
+
+                const diff = nextBirthday.getTime() - now;
+
+                
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                
+                document.getElementById('days').innerText = d.toString().padStart(2, '0');
+                document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = m.toString().padStart(2, '0');
+                document.getElementById('seconds').innerText = s.toString().padStart(2, '0');
+
+                
+                if (diff < 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('result').innerHTML = "<h3>Happy Birthday! 🎂</h3>";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
